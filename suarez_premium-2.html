@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suárez Premium – Streaming Sin Límites</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:    #f0c040;
+    --gold2:   #ffd700;
+    --gold3:   #b8860b;
+    --gold4:   #fff0a0;
+    --dark:    #030303;
+    --dark2:   #0a0a0a;
+    --dark3:   #141414;
+    --card:    rgba(255,255,255,0.035);
+    --border:  rgba(240,192,64,0.2);
+    --glow:    rgba(240,192,64,0.3);
+    --phone:   +59178053328;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    cursor: default;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════════
+     BACKGROUNDS
+  ═══════════════════════════════ */
+  .bg-fixed {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 100% 60% at 50% 0%,   rgba(240,192,64,0.13) 0%, transparent 65%),
+      radial-gradient(ellipse 60%  50% at 100% 50%,  rgba(180,120,20,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60%  50% at 0%   80%,  rgba(240,192,64,0.05) 0%, transparent 60%);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.04;
+    background-image: linear-gradient(rgba(240,192,64,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(240,192,64,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-noise {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 18px 80px; }
+
+  /* ═══════════════════════════════
+     HERO / HEADER
+  ═══════════════════════════════ */
+  .hero {
+    text-align: center;
+    padding: 70px 20px 50px;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(240,192,64,0.3);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--gold3);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    background: rgba(240,192,64,0.05);
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero-badge span { width:5px; height:5px; border-radius:50%; background:var(--gold2); display:inline-block; box-shadow: 0 0 6px var(--gold); }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(48px, 11vw, 108px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: 2px;
+    background: linear-gradient(160deg, #fffbe0 0%, var(--gold2) 35%, var(--gold) 60%, var(--gold3) 85%, #5a3e00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(240,192,64,0.45));
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 3.5vw, 32px);
+    font-weight: 700;
+    letter-spacing: 10px;
+    background: linear-gradient(135deg, #d4a820, #ffd700, #b8860b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 6px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+  .hero-divider {
+    display: flex; align-items: center; gap: 16px;
+    justify-content: center;
+    margin: 24px auto;
+    max-width: 380px;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+  .hdl { flex:1; height:1px; background: linear-gradient(90deg, transparent, rgba(240,192,64,0.5)); }
+  .hdr { flex:1; height:1px; background: linear-gradient(270deg, transparent, rgba(240,192,64,0.5)); }
+  .hdd { width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 10px var(--gold2); }
+
+  .hero-tagline {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+  .hero-tagline strong { color: var(--gold); font-weight: 600; }
+
+  /* ═══════════════════════════════
+     MOTIVATIONAL QUOTE BANNER
+  ═══════════════════════════════ */
+  .quote-banner {
+    position: relative;
+    margin: 10px 0 52px;
+    padding: 28px 32px;
+    border: 1px solid rgba(240,192,64,0.22);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(240,192,64,0.07) 0%, rgba(0,0,0,0) 60%);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.5s ease both;
+    text-align: center;
+  }
+  .quote-banner::before {
+    content: '❝';
+    position: absolute; top: -12px; left: 24px;
+    font-size: 80px; line-height:1;
+    color: rgba(240,192,64,0.1);
+    font-family: serif;
+  }
+  .quote-banner::after {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 3vw, 22px);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold4);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    position: relative; z-index: 1;
+  }
+  .quote-text em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+  }
+
+  /* ═══════════════════════════════
+     SECTION HEADERS
+  ═══════════════════════════════ */
+  .sec-head {
+    display: flex; align-items: center; gap: 14px;
+    margin: 0 0 20px;
+  }
+  .sec-head-line { flex:1; height:1px; background: linear-gradient(90deg, rgba(240,192,64,0.3), transparent); }
+  .sec-head-label {
+    font-size: 9px; font-weight: 800; letter-spacing: 5px;
+    color: var(--gold3); text-transform: uppercase; white-space: nowrap;
+  }
+  .sec-head-dot { width:4px;height:4px;background:var(--gold);transform:rotate(45deg); }
+
+  /* ═══════════════════════════════
+     CARDS GRID
+  ═══════════════════════════════ */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-bottom: 14px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    display: flex; align-items: center; gap: 13px;
+    overflow: hidden;
+    text-decoration: none; color: inherit;
+    transition: transform 0.28s cubic-bezier(.34,1.56,.64,1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(240,192,64,0.05), transparent 55%);
+    border-radius: inherit; pointer-events: none;
+  }
+  .card::after {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(240,192,64,0.5), transparent);
+  }
+  /* shine sweep on hover */
+  .card .shine {
+    position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.04) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+    border-radius: inherit; pointer-events: none; z-index: 2;
+  }
+  .card:hover .shine { transform: translateX(100%); }
+  .card:hover {
+    transform: translateY(-4px) scale(1.018);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.7), 0 0 28px var(--glow);
+    border-color: rgba(240,192,64,0.5);
+  }
+  .card:active { transform: scale(0.97); }
+
+  /* stagger */
+  .grid .card:nth-child(1)  {animation-delay:.05s}
+  .grid .card:nth-child(2)  {animation-delay:.10s}
+  .grid .card:nth-child(3)  {animation-delay:.15s}
+  .grid .card:nth-child(4)  {animation-delay:.20s}
+  .grid .card:nth-child(5)  {animation-delay:.25s}
+  .grid .card:nth-child(6)  {animation-delay:.30s}
+  .grid .card:nth-child(7)  {animation-delay:.35s}
+  .grid .card:nth-child(8)  {animation-delay:.40s}
+  .grid .card:nth-child(9)  {animation-delay:.45s}
+  .grid .card:nth-child(10) {animation-delay:.50s}
+
+  .logo {
+    width: 50px; height: 50px; border-radius: 11px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+
+  .info { flex: 1; min-width: 0; }
+  .name {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 1.8px; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .desc {
+    font-size: 9px; color: rgba(255,255,255,0.35);
+    margin-top: 3px; letter-spacing: 0.5px; font-weight: 400;
+  }
+
+  .right-side { text-align: right; flex-shrink: 0; }
+  .price {
+    font-family: 'Cinzel', serif;
+    font-size: 21px; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .price-unit {
+    font-size: 8px; color: rgba(240,192,64,0.45);
+    letter-spacing: 2px; font-weight: 700; text-transform: uppercase; margin-top: 2px;
+  }
+  .wa-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 6px;
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.25);
+    border-radius: 100px;
+    padding: 3px 8px;
+    font-size: 8px; font-weight: 700; letter-spacing: 1px;
+    color: #25d366; text-transform: uppercase;
+  }
+
+  .badge-wrap {
+    position: absolute; top: 9px; right: 9px;
+  }
+  .badge {
+    font-size: 7px; font-weight: 800; letter-spacing: 1.5px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    color: #000; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+  }
+
+  /* Logo backgrounds */
+  .bg-netflix   {background:linear-gradient(135deg,#1a0000,#3a0000);}
+  .bg-prime     {background:linear-gradient(135deg,#001830,#003050);}
+  .bg-hbo       {background:linear-gradient(135deg,#1a0030,#2a0050);}
+  .bg-iptv      {background:linear-gradient(135deg,#001828,#002840);}
+  .bg-disney    {background:linear-gradient(135deg,#000820,#001040);}
+  .bg-vix       {background:linear-gradient(135deg,#2a0800,#500010);}
+  .bg-paramount {background:linear-gradient(135deg,#000a30,#001860);}
+  .bg-flujo     {background:linear-gradient(135deg,#1a1000,#2a1800);}
+  .bg-youtube   {background:linear-gradient(135deg,#200000,#400000);}
+  .bg-spotify   {background:linear-gradient(135deg,#001a08,#003010);}
+  .bg-capcut    {background:linear-gradient(135deg,#0a0a0a,#1a1a1a);}
+  .bg-canva     {background:linear-gradient(135deg,#001820,#003040);}
+  .bg-crunchy   {background:linear-gradient(135deg,#1a0800,#3a1000);}
+  .bg-chatgpt   {background:linear-gradient(135deg,#001a10,#003020);}
+
+  /* Name colors */
+  .c-netflix   {color:#ff4444}
+  .c-prime     {color:#4dc8f0}
+  .c-hbo       {color:#c084fc}
+  .c-iptv      {color:#7dd3fc}
+  .c-disney    {color:#60a5fa}
+  .c-vix       {color:#fb923c}
+  .c-paramount {color:#38bdf8}
+  .c-flujo     {color:#fbbf24}
+  .c-youtube   {color:#ff6060}
+  .c-spotify   {color:#4ade80}
+  .c-capcut    {color:#e5e7eb}
+  .c-canva     {color:#a78bfa}
+  .c-crunchy   {color:#fb923c}
+  .c-chatgpt   {color:#34d399}
+
+  /* ═══════════════════════════════
+     PAYMENT & CONTACT
+  ═══════════════════════════════ */
+  .contact-section {
+    margin-top: 44px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.025);
+    backdrop-filter: blur(12px);
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.6s 0.8s ease both;
+  }
+  .contact-section::after {
+    content: '';
+    position: absolute; top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .contact-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; letter-spacing: 5px; font-weight: 700;
+    color: var(--gold3); text-transform: uppercase;
+    text-align: center; margin-bottom: 24px;
+  }
+  .pay-methods {
+    display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .pay-item {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 14px 20px;
+    border: 1px solid rgba(240,192,64,0.15);
+    border-radius: 12px;
+    background: rgba(240,192,64,0.04);
+    min-width: 90px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pay-item:hover { border-color: rgba(240,192,64,0.35); background: rgba(240,192,64,0.08); }
+  .pay-icon { font-size: 24px; }
+  .pay-label { font-size: 8px; letter-spacing: 3px; color: rgba(255,255,255,0.45); font-weight: 700; text-transform: uppercase; }
+
+  .wa-contact-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: linear-gradient(135deg, #075e54, #128c7e);
+    border: 1px solid rgba(37,211,102,0.4);
+    border-radius: 14px;
+    padding: 16px 28px;
+    text-decoration: none; color: #fff;
+    font-weight: 700; font-size: 14px; letter-spacing: 1px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(37,211,102,0.15);
+    max-width: 400px; margin: 0 auto;
+  }
+  .wa-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(37,211,102,0.25);
+  }
+  .wa-icon { font-size: 24px; }
+  .wa-text { display: flex; flex-direction: column; }
+  .wa-main { font-size: 13px; font-weight: 800; }
+  .wa-num  { font-size: 10px; opacity: 0.8; font-weight: 400; letter-spacing: 1px; }
+
+  /* ═══════════════════════════════
+     TRUST STATS
+  ═══════════════════════════════ */
+  .trust-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 13px; margin-top: 24px;
+  }
+  .trust-card {
+    padding: 18px 12px; text-align: center;
+    border: 1px solid rgba(240,192,64,0.12);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(8px);
+  }
+  .trust-icon { font-size: 22px; margin-bottom: 8px; }
+  .trust-val {
+    font-family: 'Cinzel', serif;
+    font-size: 22px; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .trust-lbl { font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.35); font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+
+  /* ═══════════════════════════════
+     FOOTER
+  ═══════════════════════════════ */
+  footer {
+    text-align: center; margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(240,192,64,0.1);
+    animation: fadeUp 0.6s 1s ease both;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 18px; font-weight: 900; letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--gold2), var(--gold3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-note {
+    font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.18);
+    margin-top: 10px; text-transform: uppercase;
+  }
+  .footer-copy { font-size: 9px; color: rgba(255,255,255,0.1); margin-top: 6px; }
+
+  /* ═══════════════════════════════
+     FLOATING WA BUTTON
+  ═══════════════════════════════ */
+  .float-wa {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 20px rgba(37,211,102,0.3);
+    text-decoration: none;
+    animation: pulse-wa 2.5s infinite;
+    transition: transform 0.2s;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 20px rgba(37,211,102,0.3); }
+    50%       { box-shadow: 0 6px 32px rgba(0,0,0,0.5), 0 0 36px rgba(37,211,102,0.5); }
+  }
+
+  /* ═══════════════════════════════
+     ANIMATIONS
+  ═══════════════════════════════ */
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(22px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ═══════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════ */
+  @media(max-width:520px) {
+    .grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-title { font-size: 52px; }
+    .pay-methods { gap: 12px; }
+    .pay-item { min-width: 75px; padding: 12px 14px; }
+    .contact-section { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Backgrounds -->
+<div class="bg-fixed"></div>
+<div class="bg-grid"></div>
+<div class="bg-noise"></div>
+
+<!-- Floating WhatsApp -->
+<a class="float-wa" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20información%20sobre%20sus%20servicios%20de%20streaming%20🎬" target="_blank" title="Contactar por WhatsApp">💬</a>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <header class="hero">
+    <div class="hero-badge"><span></span> Catálogo Oficial 2026 <span></span></div>
+    <div class="hero-title">SUÁREZ</div>
+    <div class="hero-sub">PREMIUM</div>
+    <div class="hero-divider">
+      <div class="hdl"></div><div class="hdd"></div><div class="hdr"></div>
+    </div>
+    <p class="hero-tagline">Streaming sin límites &nbsp;·&nbsp; <strong>Al mejor precio</strong></p>
+  </header>
+
+  <!-- ── QUOTE ── -->
+  <div class="quote-banner">
+    <p class="quote-text">
+      "Nada es caro…, simplemente no está en tu posibilidad de adquirir.<br>
+      <em>Ponte a trabajar más — tú puedes.</em>"
+    </p>
+  </div>
+
+  <!-- ══════════════════════════
+       VIDEO & ENTRETENIMIENTO
+  ══════════════════════════ -->
+  <div class="sec-head">
+    <div class="sec-head-label">🎬 Video &amp; Entretenimiento</div>
+    <div class="sec-head-dot"></div>
+    <div class="sec-head-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- NETFLIX -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*NETFLIX*%20%F0%9F%8E%AC%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="badge-wrap"><div class="badge">⭐ Top</div></div>
+      <div class="logo bg-netflix">
+        <svg width="26" height="26" viewBox="0 0 111 190" fill="none"><path d="M0 0h28.7l28.5 85.5L85.8 0H111L77.7 105.4 111 190H82.3L53.2 103.5 24.2 190H0l33.3-84.6z" fill="#E50914"/></svg>
+      </div>
+      <div class="info">
+        <div class="name c-netflix">Netflix</div>
+        <div class="desc">Series · Películas · 4K HDR</div>
+      </div>
+      <div class="right-side">
+        <div class="price">37</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- PRIME VIDEO -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*PRIME%20VIDEO*%20%F0%9F%8E%AC%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-prime" style="background:linear-gradient(135deg,#001020,#002540);">
+        <svg width="32" height="20" viewBox="0 0 70 30"><text x="2" y="22" font-size="22" fill="#00a8e0" font-family="Arial" font-weight="900">p</text><text x="18" y="22" font-size="11" fill="white" font-family="Arial" font-weight="600">rime</text></svg>
+      </div>
+      <div class="info">
+        <div class="name c-prime">Prime Video</div>
+        <div class="desc">Originals · Series · Películas</div>
+      </div>
+      <div class="right-side">
+        <div class="price">25</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- HBO MAX -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*HBO%20MAX*%20%F0%9F%8E%AC%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-hbo">
+        <span style="font-family:'Georgia',serif;font-size:11px;font-weight:900;color:#b19cd9;line-height:1.1;text-align:center;">HBO<br><span style="font-size:8px;color:#8a6fc8;letter-spacing:1px;">MAX</span></span>
+      </div>
+      <div class="info">
+        <div class="name c-hbo">HBO Max</div>
+        <div class="desc">DC · Warner · Documentales</div>
+      </div>
+      <div class="right-side">
+        <div class="price">25</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- IPTV -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*IPTV*%20📺%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-iptv">
+        <span style="font-size:11px;font-weight:900;color:#7ec8e3;letter-spacing:0;">IPTV</span>
+      </div>
+      <div class="info">
+        <div class="name c-iptv">IPTV</div>
+        <div class="desc">Canales en vivo · HD</div>
+      </div>
+      <div class="right-side">
+        <div class="price">23</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- DISNEY+ -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*DISNEY%2B*%20🏰%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="badge-wrap"><div class="badge">Premium</div></div>
+      <div class="logo bg-disney">
+        <span style="font-size:22px;">🏰</span>
+      </div>
+      <div class="info">
+        <div class="name c-disney">Disney +</div>
+        <div class="desc">Marvel · Star Wars · Pixar</div>
+      </div>
+      <div class="right-side">
+        <div class="price">35</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- VIX -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*VIX*%20📺%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-vix">
+        <span style="font-size:16px;font-weight:900;color:#fff;letter-spacing:1px;">ViX</span>
+      </div>
+      <div class="info">
+        <div class="name c-vix">VIX</div>
+        <div class="desc">Contenido Latino · Fútbol</div>
+      </div>
+      <div class="right-side">
+        <div class="price">20</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- PARAMOUNT -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*PARAMOUNT%2B*%20⛰️%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-paramount">
+        <span style="font-size:22px;">⛰️</span>
+      </div>
+      <div class="info">
+        <div class="name c-paramount">Paramount +</div>
+        <div class="desc">CBS · MTV · Nickelodeon</div>
+      </div>
+      <div class="right-side">
+        <div class="price">23</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- FLUJO TV -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*FLUJO%20TV*%20📡%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-flujo">
+        <span style="font-size:12px;font-weight:900;color:#fbbf24;letter-spacing:0;">FLUJO</span>
+      </div>
+      <div class="info">
+        <div class="name c-flujo">Flujo TV</div>
+        <div class="desc">TV en vivo · Deportes</div>
+      </div>
+      <div class="right-side">
+        <div class="price">27</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- YOUTUBE -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*YOUTUBE%20PREMIUM*%20▶️%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-youtube">
+        <svg width="28" height="20" viewBox="0 0 24 17"><path d="M23.5 2.6s-.3-1.9-1.1-2.7c-1-.7-2.2-.8-2.8-.8C16.6 0 12 0 12 0S7.4 0 4.4.1c-.6.1-1.8.1-2.8.8C.8.7.5 2.6.5 2.6S.2 4.8.2 7v2.1c0 2.2.3 4.4.3 4.4s.3 1.9 1.1 2.7c1.1.7 2.5.7 3.1.8C6.7 17 12 17 12 17s4.6 0 7.6-.2c.6-.1 1.8-.1 2.8-.8.8-.8 1.1-2.7 1.1-2.7s.3-2.2.3-4.4V7c0-2.2-.3-4.4-.3-4.4zM9.7 11.8V4.9l7.5 3.5-7.5 3.4z" fill="#FF0000"/></svg>
+      </div>
+      <div class="info">
+        <div class="name c-youtube">YouTube</div>
+        <div class="desc">Sin ads · YouTube Music</div>
+      </div>
+      <div class="right-side">
+        <div class="price">25</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- CRUNCHYROLL -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*CRUNCHYROLL*%20🍊%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-crunchy">
+        <span style="font-size:24px;">🍊</span>
+      </div>
+      <div class="info">
+        <div class="name c-crunchy">Crunchyroll</div>
+        <div class="desc">Anime · Simulcast · HD</div>
+      </div>
+      <div class="right-side">
+        <div class="price">23</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ══════════════════════════
+       APPS & HERRAMIENTAS
+  ══════════════════════════ -->
+  <div class="sec-head" style="margin-top:36px;">
+    <div class="sec-head-label">⚡ Apps &amp; Herramientas</div>
+    <div class="sec-head-dot"></div>
+    <div class="sec-head-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- SPOTIFY -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*SPOTIFY*%20🎵%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-spotify">
+        <span style="font-size:26px;">🎵</span>
+      </div>
+      <div class="info">
+        <div class="name c-spotify">Spotify</div>
+        <div class="desc">Música · Podcasts · Sin ads</div>
+      </div>
+      <div class="right-side">
+        <div class="price">32</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- CAP CUT -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*CAPCUT%20PRO*%20✂️%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="badge-wrap"><div class="badge">Popular</div></div>
+      <div class="logo bg-capcut">
+        <span style="font-size:24px;">✂️</span>
+      </div>
+      <div class="info">
+        <div class="name c-capcut">CapCut Pro</div>
+        <div class="desc">Editor de video · IA</div>
+      </div>
+      <div class="right-side">
+        <div class="price">45</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- CANVA -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*CANVA%20PRO*%20🎨%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="logo bg-canva">
+        <span style="font-family:'Georgia',serif;font-size:16px;font-weight:900;color:#00c4cc;font-style:italic;">Ca</span>
+      </div>
+      <div class="info">
+        <div class="name c-canva">Canva Pro</div>
+        <div class="desc">Diseño · Plantillas · IA</div>
+      </div>
+      <div class="right-side">
+        <div class="price">25</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+    <!-- CHATGPT -->
+    <a class="card" href="https://wa.me/59178053328?text=Hola%2C%20quiero%20contratar%20*CHATGPT%20PLUS*%20🤖%20%C2%BFcuál%20es%20el%20proceso%3F" target="_blank">
+      <div class="shine"></div>
+      <div class="badge-wrap"><div class="badge">IA</div></div>
+      <div class="logo bg-chatgpt">
+        <span style="font-size:24px;">🤖</span>
+      </div>
+      <div class="info">
+        <div class="name c-chatgpt">ChatGPT Plus</div>
+        <div class="desc">GPT-4o · IA avanzada</div>
+      </div>
+      <div class="right-side">
+        <div class="price">45</div>
+        <div class="price-unit">Bs / mes</div>
+        <div class="wa-pill">💬 Pedir</div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ══════════════════════════
+       CONTACTO / PAGO
+  ══════════════════════════ -->
+  <div class="contact-section">
+    <div class="contact-title">✦ Formas de Pago &amp; Contacto ✦</div>
+    <div class="pay-methods">
+      <div class="pay-item">
+        <div class="pay-icon">📲</div>
+        <div class="pay-label">QR</div>
+      </div>
+      <div class="pay-item">
+        <div class="pay-icon">👤</div>
+        <div class="pay-label">Personal</div>
+      </div>
+      <div class="pay-item">
+        <div class="pay-icon">🏦</div>
+        <div class="pay-label">Transferencia</div>
+      </div>
+    </div>
+    <a class="wa-contact-btn" href="https://wa.me/59178053328?text=Hola%20Suárez%20Premium%2C%20quiero%20información%20sobre%20sus%20servicios%20🎬" target="_blank">
+      <span class="wa-icon">💬</span>
+      <span class="wa-text">
+        <span class="wa-main">Contactar por WhatsApp</span>
+        <span class="wa-num">+591 780 53328</span>
+      </span>
+    </a>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">🛡️</div>
+        <div class="trust-val">100%</div>
+        <div class="trust-lbl">Garantizado</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🌍</div>
+        <div class="trust-val">500+</div>
+        <div class="trust-lbl">Clientes</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⚡</div>
+        <div class="trust-val">24/7</div>
+        <div class="trust-lbl">Soporte</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">SUÁREZ PREMIUM</div>
+    <p class="footer-note">Cuentas totalmente garantizadas · Soporte personalizado · Bolivia</p>
+    <p style="font-size:10px;font-weight:800;letter-spacing:3px;color:var(--gold3);text-transform:uppercase;margin-top:12px;">✦ Todos nuestros agentes de ventas son verificados ✦</p>
+    <p class="footer-copy">© 2025 Suárez Premium Streaming — Todos los derechos reservados</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
